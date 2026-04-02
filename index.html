@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Autholite Pro | Premium Login</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --primary: #c471ed;
+            --secondary: #f64f59;
+            --accent: #12c2e9;
+            --bg-dark: #0f0c29;
+            --glass: rgba(255, 255, 255, 0.05);
+            --glass-border: rgba(255, 255, 255, 0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+
+        body {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* إضافة خلفية متحركة (الدوائر العائمة) */
+        body::before, body::after {
+            content: '';
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            border-radius: 50%;
+            background: linear-gradient(to right, var(--accent), var(--primary));
+            filter: blur(80px);
+            z-index: -1;
+            opacity: 0.4;
+            animation: move 10s infinite alternate ease-in-out;
+        }
+        body::after {
+            background: var(--secondary);
+            right: 10%;
+            bottom: 10%;
+            animation-delay: -5s;
+        }
+
+        @keyframes move {
+            from { transform: translate(-20%, -20%); }
+            to { transform: translate(20%, 20%); }
+        }
+
+        .container {
+            width: 400px;
+            padding: 50px 40px;
+            border-radius: 30px;
+            background: var(--glass);
+            backdrop-filter: blur(25px);
+            border: 1px solid var(--glass-border);
+            box-shadow: 0 25px 50px rgba(0,0,0,0.5);
+            color: white;
+            animation: slideUp 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
+            position: relative;
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(50px) scale(0.9); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        h2 {
+            text-align: center;
+            font-weight: 700;
+            font-size: 28px;
+            margin-bottom: 8px;
+            letter-spacing: -0.5px;
+        }
+
+        p.subtitle {
+            text-align: center;
+            font-size: 13px;
+            color: #aaa;
+            margin-bottom: 35px;
+        }
+
+        .input-group {
+            margin-bottom: 20px;
+            position: relative;
+        }
+
+        label {
+            display: block;
+            font-size: 12px;
+            margin-bottom: 8px;
+            color: #ccc;
+            padding-left: 5px;
+        }
+
+        input[type="email"], 
+        input[type="password"],
+        input[type="text"] {
+            width: 100%;
+            padding: 15px 18px;
+            border: 1px solid var(--glass-border);
+            outline: none;
+            border-radius: 15px;
+            background: rgba(0,0,0,0.2);
+            color: white;
+            font-size: 14px;
+            transition: 0.3s;
+        }
+
+        input:focus {
+            border-color: var(--accent);
+            background: rgba(0,0,0,0.4);
+            box-shadow: 0 0 15px rgba(18, 194, 233, 0.2);
+        }
+
+        .toggle {
+            position: absolute;
+            right: 15px;
+            top: 40px;
+            cursor: pointer;
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--accent);
+            text-transform: uppercase;
+        }
+
+        .error {
+            font-size: 11px;
+            color: #ff4d4d;
+            margin-top: 6px;
+            display: none;
+            padding-left: 5px;
+        }
+
+        button.main-btn {
+            width: 100%;
+            padding: 16px;
+            border: none;
+            border-radius: 15px;
+            background: linear-gradient(90deg, var(--accent), var(--primary), var(--secondary));
+            background-size: 200% auto;
+            color: white;
+            font-weight: 700;
+            font-size: 15px;
+            cursor: pointer;
+            transition: 0.5s;
+            margin-top: 10px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+        }
+
+        button.main-btn:hover {
+            background-position: right center;
+            transform: translateY(-3px);
+            box-shadow: 0 15px 30px rgba(246, 79, 89, 0.3);
+        }
+
+        .extra {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 12px;
+            margin-top: 20px;
+            color: #999;
+        }
+
+        .extra label {
+            display: flex;
+            align-items: center;
+            cursor: pointer;
+            margin-bottom: 0;
+        }
+
+        .extra input { margin-right: 8px; }
+
+        .forgot {
+            color: var(--accent);
+            cursor: pointer;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .forgot:hover { color: white; }
+
+        .success {
+            text-align: center;
+            margin-top: 20px;
+            padding: 10px;
+            border-radius: 10px;
+            background: rgba(0, 255, 174, 0.1);
+            color: #00ffae;
+            font-size: 14px;
+            display: none;
+            border: 1px solid rgba(0, 255, 174, 0.2);
+        }
+
+        /* Modal Glassmorphism */
+        .modal {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.8);
+            backdrop-filter: blur(10px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 100;
+        }
+
+        .modal-box {
+            background: #1a1a2e;
+            padding: 35px;
+            border-radius: 25px;
+            width: 90%;
+            max-width: 350px;
+            border: 1px solid var(--glass-border);
+            text-align: center;
+        }
+
+        .modal-box h3 { margin-bottom: 15px; color: white; }
+
+        .modal-box button {
+            margin-top: 15px;
+            background: #333;
+            color: white;
+            width: 100%;
+            padding: 12px;
+            border-radius: 10px;
+            border: none;
+            cursor: pointer;
+        }
+
+        .modal-box .reset-btn {
+            background: var(--accent);
+            font-weight: 700;
+        }
+        /* =========================
+   RESPONSIVE FIX (ADD ONLY)
+   ========================= */
+
+/* Tablets */
+@media (max-width: 768px) {
+    body {
+        overflow: auto;
+        padding: 20px;
+    }
+
+    .container {
+        width: 90%;
+        max-width: 420px;
+        padding: 35px 25px;
+    }
+
+    h2 {
+        font-size: 24px;
+    }
+
+    .subtitle {
+        font-size: 12px;
+    }
+
+    input[type="email"],
+    input[type="password"],
+    input[type="text"] {
+        padding: 14px;
+        font-size: 13px;
+    }
+
+    button.main-btn {
+        padding: 14px;
+        font-size: 14px;
+    }
+
+    .toggle {
+        top: 38px;
+        font-size: 10px;
+    }
+}
+
+/* Mobile */
+@media (max-width: 480px) {
+    body {
+        overflow: auto;
+        padding: 15px;
+    }
+
+    .container {
+        width: 95%;
+        max-width: 100%;
+        padding: 25px 18px;
+        border-radius: 20px;
+    }
+
+    h2 {
+        font-size: 20px;
+    }
+
+    p.subtitle {
+        font-size: 11px;
+        margin-bottom: 25px;
+    }
+
+    .input-group {
+        margin-bottom: 15px;
+    }
+
+    label {
+        font-size: 11px;
+    }
+
+    input[type="email"],
+    input[type="password"],
+    input[type="text"] {
+        padding: 12px;
+        font-size: 13px;
+        border-radius: 12px;
+    }
+
+    button.main-btn {
+        padding: 13px;
+        font-size: 13px;
+    }
+
+    .extra {
+        flex-direction: column;
+        gap: 10px;
+        align-items: flex-start;
+    }
+
+    .toggle {
+        top: 36px;
+        right: 12px;
+    }
+
+    .modal-box {
+        width: 92%;
+        padding: 25px;
+    }
+}
+
+/* Large screens optimization */
+@media (min-width: 1400px) {
+    .container {
+        transform: scale(1.05);
+    }
+}
+
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Welcome Back</h2>
+    <p class="subtitle">Please enter your luxury credentials</p>
+
+    <div class="input-group">
+        <label>Email Address</label>
+        <input type="email" id="email" placeholder="name@company.com">
+        <div class="error" id="emailError">Please enter a valid email</div>
+    </div>
+
+    <div class="input-group">
+        <label>Password</label>
+        <input type="password" id="password" placeholder="••••••••">
+        <span class="toggle" onclick="togglePass()">Show</span>
+        <div class="error" id="passError">Password must be 6+ characters</div>
+    </div>
+
+    <button class="main-btn" onclick="login()" id="loginBtn">Sign In</button>
+
+    <div class="extra">
+        <label><input type="checkbox" id="remember"> Remember me</label>
+        <span class="forgot" onclick="openModal()">Forgot Password?</span>
+    </div>
+
+    <div class="success" id="success">Access Granted. Welcome, Pro! ⚡</div>
+</div>
+
+<div class="modal" id="modal">
+    <div class="modal-box">
+        <h3>Reset Access</h3>
+        <p style="color: #888; font-size: 13px; margin-bottom: 20px;">We'll send a recovery link to your inbox.</p>
+        <input type="email" id="resetEmail" placeholder="Your recovery email">
+        <button class="reset-btn" onclick="sendReset()">Send Recovery Link</button>
+        <button onclick="closeModal()">Back to Login</button>
+        <div id="resetMsg" style="margin-top: 15px; font-size: 12px;"></div>
+    </div>
+</div>
+
+<script>
+    // عند تحميل الصفحة، جلب البريد المحفوظ
+    window.onload = function() {
+        const saved = localStorage.getItem("rememberEmail");
+        if(saved) {
+            document.getElementById("email").value = saved;
+            document.getElementById("remember").checked = true;
+        }
+    }
+
+    // إظهار/إخفاء كلمة المرور بسلاسة
+    function togglePass() {
+        const p = document.getElementById('password');
+        const t = document.querySelector('.toggle');
+        if (p.type === 'password') {
+            p.type = 'text';
+            t.textContent = 'Hide';
+        } else {
+            p.type = 'password';
+            t.textContent = 'Show';
+        }
+    }
+
+    function login() {
+        const email = document.getElementById('email').value.trim();
+        const pass = document.getElementById('password').value.trim();
+        const remember = document.getElementById('remember').checked;
+
+        const emailErr = document.getElementById('emailError');
+        const passErr = document.getElementById('passError');
+        const success = document.getElementById('success');
+
+        let isValid = true;
+        const pattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+        // التحقق من الإيميل
+        if(!pattern.test(email)) {
+            emailErr.style.display = 'block';
+            isValid = false;
+        } else {
+            emailErr.style.display = 'none';
+        }
+
+        // التحقق من كلمة المرور
+        if(pass.length < 6) {
+            passErr.style.display = 'block';
+            isValid = false;
+        } else {
+            passErr.style.display = 'none';
+        }
+
+        if(isValid) {
+            // تأثير النجاح
+            success.style.display = 'block';
+            success.style.animation = 'fadeIn 0.5s forwards';
+            
+            if(remember) localStorage.setItem("rememberEmail", email);
+            else localStorage.removeItem("rememberEmail");
+
+            // محاكاة دخول
+            document.getElementById('loginBtn').innerText = "Authenticating...";
+            setTimeout(() => {
+                document.getElementById('loginBtn').innerText = "Success!";
+            }, 1000);
+        }
+    }
+
+    function openModal() {
+        const m = document.getElementById('modal');
+        m.style.display = 'flex';
+        m.style.animation = 'fadeIn 0.3s forwards';
+    }
+
+    function closeModal() {
+        document.getElementById('modal').style.display = 'none';
+    }
+
+    function sendReset() {
+        const email = document.getElementById('resetEmail').value.trim();
+        const msg = document.getElementById('resetMsg');
+        
+        if(email.includes('@')) {
+            msg.style.color = '#00ffae';
+            msg.textContent = "Recovery instructions sent!";
+            setTimeout(closeModal, 2000);
+        } else {
+            msg.style.color = '#ff4d4d';
+            msg.textContent = "Please enter a valid email address.";
+        }
+    }
+</script>
+
+</body>
+</html>
